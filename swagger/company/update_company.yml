@@ -1,0 +1,37 @@
+summary: "Update Company"
+description: "Update company details"
+produces:
+  - "application/json"
+tags:
+  - company management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: company_id
+    description: The ID of the company to update
+    required: true
+    type: integer
+    example: 1
+  - in: "body"
+    name: company_data
+    description: JSON object containing the company information to update
+    required: true
+    schema:
+      type: object
+      properties:
+        company_name:
+          type: string
+          example: "Tech Innovators"
+        company_address:
+          type: string
+          example: "123 Innovation Street"
+        contact_name:
+          type: string
+          example: "John Doe"
+        contact_number:
+          type: string
+          example: "+1234567890"

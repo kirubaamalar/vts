@@ -1,0 +1,33 @@
+summary: "Delete a device"
+description: "This API deletes a device by its ID."
+produces:
+  - "application/json"
+tags:
+  - Device Management
+parameters:
+  - in: "path"
+    name: device_id
+    description: "ID of the device to delete"
+    required: true
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Device deleted successfully"
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Device deleted successfully"
+  404:
+    description: "Device not found"
+  400:
+    description: "Something went wrong"

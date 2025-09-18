@@ -1,0 +1,17 @@
+summary: "Get Route by ID"
+description: "This endpoint retrieves a specific route based on the provided route ID."
+produces:
+  - "application/json"
+tags:
+  - route management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: route_id
+    description: "ID of the route to retrieve"
+    required: true
+    type: integer

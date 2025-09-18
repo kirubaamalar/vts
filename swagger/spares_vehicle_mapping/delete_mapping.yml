@@ -1,0 +1,18 @@
+summary: "Delete Spares Vehicle Mapping"
+description: "Delete a spares vehicle mapping by its ID"
+produces:
+  - "application/json"
+tags:
+  - spares vehicle mapping
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: mapping_id
+    description: "The ID of the spares vehicle mapping to delete"
+    required: true
+    type: integer
+    example: 1

@@ -1,0 +1,18 @@
+summary: "Get Driver by ID"
+description: "This endpoint retrieves driver details based on the provided driver ID."
+produces:
+  - "application/json"
+tags:
+  - driver management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: driver_id
+    description: "ID of the driver to retrieve"
+    required: true
+    type: integer
+    example: 1

@@ -1,0 +1,12 @@
+summary: "trackingdata"
+description: "trackingdata"
+produces:
+  - "application/json"
+tags:
+  - Tracking Data
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

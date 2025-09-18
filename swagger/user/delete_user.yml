@@ -1,0 +1,18 @@
+summary: "Delete User"
+description: "This endpoint allows you to delete a user by their ID."
+produces:
+  - "application/json"
+tags:
+  - user management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: userid
+    description: "ID of the user to delete"
+    required: true
+    type: integer
+    example: 1

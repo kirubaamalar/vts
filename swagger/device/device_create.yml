@@ -1,0 +1,33 @@
+summary: "Create a new device"
+description: "This API is used to create a new device in the system."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Device Management
+parameters:
+  - in: "body"
+    name: device_data
+    description: "JSON object containing device details"
+    required: true
+    schema:
+      type: object
+      properties:
+        imei_number:
+          type: string
+          example: "123456789012345"
+        iccid_number:
+          type: string
+          example: "89014103211118510720"
+        sim1:
+          type: string
+          example: "9876543210"
+        sim2:
+          type: string
+          example: "9123456789"
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

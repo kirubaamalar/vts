@@ -1,0 +1,24 @@
+summary: "Create a new permit"
+description: "This API is used to create a new permit in the system."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Permit Management
+parameters:
+  - in: "body"
+    name: permit_data
+    description: "JSON object containing permit details"
+    required: true
+    schema:
+      type: object
+      properties:
+        permit_name:
+          type: string
+          example: "Permit"
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

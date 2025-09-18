@@ -1,0 +1,42 @@
+summary: "Get Vehicle Group by ID"
+description: "Fetch details of a specific vehicle group"
+produces:
+  - "application/json"
+tags:
+  - vehicle-groups
+parameters:
+  - in: path
+    name: group_id
+    required: true
+    description: "Vehicle Group ID"
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Vehicle Group details"
+    schema:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Fleet Group A"
+        description:
+          type: string
+          example: "Group for city buses"
+  404:
+    description: "Vehicle Group not found"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Vehicle Group not found"
+  500:
+    description: "Internal server error"

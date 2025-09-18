@@ -1,0 +1,49 @@
+summary: "Create Role"
+description: "Creates a new role if it does not already exist"
+produces:
+  - "application/json"
+tags:
+  - role
+parameters:
+  - in: "body"
+    name: role_data
+    description: "JSON object containing role information"
+    required: true
+    schema:
+      type: object
+      properties:
+        role_name:
+          type: string
+          example: "admin"
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  201:
+    description: "Role created successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Role created successfully"
+            role_id:
+              type: integer
+              example: 1
+  400:
+    description: "Bad request, role already exists or something went wrong"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Role already exists"
+            type:
+              type: string
+              example: "failure"

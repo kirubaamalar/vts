@@ -1,0 +1,72 @@
+summary: "Delete PUC record"
+description: "Deletes a PUC (Pollution Under Control) record by its ID."
+produces:
+  - "application/json"
+tags:
+  - "PUC"
+parameters:
+  - in: "path"
+    name: "id"
+    description: "The unique ID of the PUC record to delete"
+    required: true
+    schema:
+      type: integer
+      example: 1
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "PUC deleted successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "PUC deleted successfully"
+            id:
+              type: integer
+              example: 1
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"
+  404:
+    description: "PUC record not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "PUC not found"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while deleting the PUC record"
+            type:
+              type: string
+              example: "error"

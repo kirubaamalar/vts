@@ -1,0 +1,77 @@
+summary: "Update Depot"
+description: "Updates an existing depot's details"
+produces:
+  - "application/json"
+tags:
+  - depot
+parameters:
+  - in: path
+    name: depot_id
+    description: "ID of the depot to update"
+    required: true
+    type: integer
+    example: 1
+  - in: "body"
+    name: depot_data
+    description: "JSON object containing updated depot information"
+    required: true
+    schema:
+      type: object
+      properties:
+        depot_name:
+          type: string
+          example: "Central Depot Updated"
+        address:
+          type: string
+          example: "456 New Depot Street"
+        eso_name:
+          type: string
+          example: "test eso"
+        eso_number:
+          type: string
+          example: "1234567890"
+        company_id:
+          type: integer
+          example: 2
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Depot updated successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Depot updated successfully"
+            Depot_id:
+              type: integer
+              example: 1
+  400:
+    description: "Bad request, missing required fields"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Depot_Name is required"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Something went wrong"
+            type:
+              type: string
+              example: "failure"

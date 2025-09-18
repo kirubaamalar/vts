@@ -1,0 +1,18 @@
+summary: "Get Alert Read Status by ID"
+description: "This endpoint retrieves a specific alert read status by ID."
+produces:
+  - "application/json"
+tags:
+  - Alert Read Status Management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: id
+    description: "ID of the alert read status to retrieve"
+    required: true
+    type: integer
+    example: 5

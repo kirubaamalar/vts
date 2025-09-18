@@ -1,0 +1,34 @@
+summary: "Create Depot"
+description: "Creates a new depot if it does not already exist"
+produces:
+  - "application/json"
+tags:
+  - depot
+parameters:
+  - in: "body"
+    name: depot_data
+    description: "JSON object containing depot information"
+    required: true
+    schema:
+      type: object
+      properties:
+        depot_name:
+          type: string
+          example: "Central Depot"
+        address:
+          type: string
+          example: "123 Depot Street"
+        eso_name:
+          type: string
+          example: "test eso"
+        eso_number:
+            type: string
+            example: "1234567890"
+        company_id:
+          type: integer
+          example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

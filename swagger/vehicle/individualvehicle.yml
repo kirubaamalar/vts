@@ -1,0 +1,51 @@
+summary: "Get details of a specific vehicle"
+description: "This API retrieves details of a vehicle by its ID."
+produces:
+  - "application/json"
+tags:
+  - Vehicle Management
+parameters:
+  - in: "path"
+    name: vehicle_id
+    description: "ID of the vehicle to retrieve"
+    required: true
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Vehicle details retrieved successfully"
+    schema:
+      type: object
+      properties:
+        vehicle_id:
+          type: integer
+          example: 1
+        vehicle_number:
+          type: string
+          example: "MH12AB1234"
+        engine_number:
+          type: string
+          example: "EN1234567890"
+        chassis_number:
+          type: string
+          example: "CH1234567890"
+        vehicle_status:
+          type: string
+          example: "use"
+        company_id:
+          type: integer
+          example: 101
+        device_id:
+          type: integer
+          example: 202
+        permits:
+          type: array
+          items:
+            type: string
+          example: ["Road Permit", "Transport License"]
+  404:
+    description: "Not Found - Vehicle does not exist"

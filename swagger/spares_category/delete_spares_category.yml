@@ -1,0 +1,17 @@
+summary: "Delete a spare category"
+description: "This API deletes a spare category from the system."
+produces:
+  - "application/json"
+tags:
+  - Spares Category Management
+parameters:
+  - in: "path"
+    name: category_id
+    description: "ID of the spare category to delete"
+    required: true
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

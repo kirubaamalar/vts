@@ -1,0 +1,17 @@
+summary: "Retrieve a spare category by ID"
+description: "This API fetches details of a specific spare category by its ID."
+produces:
+  - "application/json"
+tags:
+  - Spares Category Management
+parameters:
+  - in: "path"
+    name: category_id
+    description: "ID of the spare category to retrieve"
+    required: true
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

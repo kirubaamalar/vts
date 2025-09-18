@@ -1,0 +1,69 @@
+summary: "Get All Spare Inventory"
+description: "Fetches all spare inventory entries"
+produces:
+  - "application/json"
+tags:
+  - spares_inventory
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Spare inventory list retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              Spare_id:
+                type: integer
+                example: 1
+              Spare_name:
+                type: string
+                example: "Spare Part 1"
+              Part_number:
+                type: string
+                example: "PN123"
+              Make:
+                type: string
+                example: "Brand X"
+              Model:
+                type: string
+                example: "Model Y"
+              Quanity_available:
+                type: integer
+                example: 10
+              Unit_price:
+                type: number
+                format: float
+                example: 50.0
+              Reorder_level:
+                type: integer
+                example: 5
+              Last_updated:
+                type: string
+                example: "2025-02-18 12:30:00"
+              Spares_Category_Master_Category_id:
+                type: integer
+                example: 1
+              Depot_master_Depot_id:
+                type: integer
+                example: 2
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Something went wrong"
+            type:
+              type: string
+              example: "failure"

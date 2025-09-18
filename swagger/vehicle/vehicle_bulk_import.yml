@@ -1,0 +1,49 @@
+summary: "Bulk import vehicles from Excel"
+description: "This API allows uploading an Excel (.xlsx) file to import multiple vehicles along with device details. Required columns: Vehicle Number, IMEI Number, ICCID Number."
+consumes:
+  - multipart/form-data
+produces:
+  - application/json
+tags:
+  - Vehicle Management
+parameters:
+  - in: formData
+    name: file
+    type: file
+    required: true
+    description: "Excel file containing vehicle data to import"
+  - in: header
+    name: Authorization
+    type: string
+    required: true
+    description: "JWT token for authentication"
+responses:
+  201:
+    description: "Vehicles imported successfully"
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "3 vehicles inserted, 1 skipped"
+        skipped:
+          type: array
+          items:
+            type: object
+            properties:
+              row:
+                type: integer
+                example: 4
+              vehicle_number:
+                type: string
+                example: "MH12AB1234"
+              reason:
+                type: string
+                example: "Already exists"
+  400:
+    description: "Bad Request - Missing required columns or invalid data"
+  500:
+    description: "Server Error - Error during import process"

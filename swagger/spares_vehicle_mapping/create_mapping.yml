@@ -1,0 +1,32 @@
+summary: "Create Spares Vehicle Mapping"
+description: "This endpoint allows you to create a new spares-vehicle mapping in the system."
+produces:
+  - "application/json"
+tags:
+  - spares vehicle mapping
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "body"
+    name: spares_vehicle_mapping_data
+    description: JSON object containing spares-vehicle mapping details
+    required: true
+    schema:
+      type: object
+      properties:
+        spares_inventory_depot_spare_id:
+          type: integer
+          example: 101
+        vehicle_master_vehicle_id:
+          type: integer
+          example: 202
+        installed_on:
+          type: string
+          format: date-time
+          example: "2025-02-18 14:30:00"
+        status:
+          type: string
+          example: "Installed"

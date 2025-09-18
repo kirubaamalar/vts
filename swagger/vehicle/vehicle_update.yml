@@ -1,0 +1,65 @@
+summary: "Update a vehicle"
+description: "This API updates the details of an existing vehicle by ID."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Vehicle Management
+parameters:
+  - in: "path"
+    name: vehicle_id
+    description: "ID of the vehicle to be updated"
+    required: true
+    type: integer
+  - in: "body"
+    name: vehicle_data
+    description: "JSON object containing updated vehicle details"
+    required: true
+    schema:
+      type: object
+      properties:
+        vehicle_number:
+          type: string
+          example: "MH12AB1234"
+        engine_number:
+          type: string
+          example: "EN1234567890"
+        chassis_number:
+          type: string
+          example: "CH1234567890"
+        vehicle_status:
+          type: string
+          example: "use"
+        company_id:
+          type: integer
+          example: 101
+        device_id:
+          type: integer
+          example: 202
+        permit_name:
+          type: array
+          items:
+            type: string
+          example: ["Road Permit", "Transport License"]
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Vehicle updated successfully"
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Vehicle updated successfully"
+  400:
+    description: "Bad Request - Invalid input"
+  404:
+    description: "Not Found - Vehicle does not exist"

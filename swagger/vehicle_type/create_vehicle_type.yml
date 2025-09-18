@@ -1,0 +1,62 @@
+summary: "Create Vehicle Type"
+description: "Creates a new vehicle type entry in the system."
+produces:
+  - "application/json"
+tags:
+  - "VehicleType"
+parameters:
+  - in: "body"
+    name: "vehicle_type_data"
+    description: "JSON object containing vehicle type details"
+    required: true
+    schema:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "Truck"
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  201:
+    description: "Vehicle type created successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "VehicleType created successfully"
+            id:
+              type: integer
+              example: 1
+  400:
+    description: "Bad request, missing or invalid data"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Invalid input data"
+            type:
+              type: string
+              example: "failure"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"

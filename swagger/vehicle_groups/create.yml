@@ -1,0 +1,56 @@
+summary: "Create Vehicle Group"
+description: "Creates a new vehicle group"
+produces:
+  - "application/json"
+tags:
+  - vehicle-groups
+parameters:
+  - in: "body"
+    name: vehicle_group_data
+    description: "JSON object containing vehicle group details"
+    required: true
+    schema:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "Logistics Group"
+        description:
+          type: string
+          example: "Group for logistics vehicles"
+        company_id:
+          type: integer
+          example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  201:
+    description: "Vehicle group created successfully"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Vehicle group created successfully"
+        vehicle_group_id:
+          type: integer
+          example: 1
+  400:
+    description: "Bad request, missing or invalid fields"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Company not found"
+  500:
+    description: "Internal server error"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Something went wrong"

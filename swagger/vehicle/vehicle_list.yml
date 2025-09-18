@@ -1,0 +1,48 @@
+summary: "Get all vehicles"
+description: "This API retrieves a list of all vehicles."
+produces:
+  - "application/json"
+tags:
+  - Vehicle Management
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of all vehicles"
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          vehicle_id:
+            type: integer
+            example: 1
+          vehicle_number:
+            type: string
+            example: "MH12AB1234"
+          engine_number:
+            type: string
+            example: "EN1234567890"
+          chassis_number:
+            type: string
+            example: "CH1234567890"
+          vehicle_status:
+            type: string
+            example: "use"
+          company_id:
+            type: integer
+            example: 101
+          device_id:
+            type: integer
+            example: 202
+          permits:
+            type: array
+            items:
+              type: string
+            example: ["Road Permit", "Transport License"]
+  400:
+    description: "Bad Request - Something went wrong"

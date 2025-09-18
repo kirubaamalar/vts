@@ -1,0 +1,17 @@
+summary: "Get User details by User Id"
+description: "This endpoint allows you to fetch details of the user by passing UserId."
+produces:
+  - "application/json"
+tags:
+  - user management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: userid
+    description: "ID of the user to fetch details"
+    required: true
+    type: integer

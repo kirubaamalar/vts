@@ -1,0 +1,23 @@
+summary: "Delete a geofence"
+description: "This API deletes a geofence based on its ID."
+produces:
+  - "application/json"
+tags:
+  - Geofence Management
+parameters:
+  - in: path
+    name: geofence_id
+    description: "ID of the geofence to be deleted"
+    required: true
+    type: integer
+    example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Geofence deleted successfully"
+  404:
+    description: "Not Found - Geofence does not exist"

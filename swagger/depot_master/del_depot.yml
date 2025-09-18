@@ -1,0 +1,42 @@
+summary: "Delete Depot"
+description: "Deletes an existing depot by its ID"
+produces:
+  - "application/json"
+tags:
+  - depot
+parameters:
+  - in: path
+    name: depot_id
+    description: "ID of the depot to delete"
+    required: true
+    type: integer
+    example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Depot deleted successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Depot deleted successfully"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Something went wrong"
+            type:
+              type: string
+              example: "failure"

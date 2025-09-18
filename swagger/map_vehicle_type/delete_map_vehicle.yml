@@ -1,0 +1,51 @@
+summary: "Delete Map Vehicle Type"
+description: "Deletes a map vehicle type entry from the system by its ID."
+produces:
+  - "application/json"
+tags:
+  - "MapVehicleType"
+parameters:
+  - in: "path"
+    name: "id"
+    description: "The ID of the map vehicle type to delete"
+    required: true
+    type: integer
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Map vehicle type deleted successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "MapVehicleType deleted successfully"
+  404:
+    description: "MapVehicleType not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "MapVehicleType not found"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"

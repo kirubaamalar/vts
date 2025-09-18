@@ -1,0 +1,48 @@
+summary: "Update an existing permit"
+description: "This API updates the details of an existing permit by ID."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Permit Management
+parameters:
+  - in: "path"
+    name: permit_id
+    description: "ID of the permit to be updated"
+    required: true
+    type: integer
+  - in: "body"
+    name: permit_data
+    description: "JSON object containing updated permit details"
+    required: true
+    schema:
+      type: object
+      properties:
+        permit_name:
+          type: string
+          example: "New Permit Name"
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Permit updated successfully"
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Permit updated successfully"
+        permit_id:
+          type: integer
+          example: 1
+  400:
+    description: "Bad Request - Invalid input"
+  404:
+    description: "Not Found - Permit does not exist"

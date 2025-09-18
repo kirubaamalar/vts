@@ -1,0 +1,12 @@
+summary: "Get all trips"
+description: "This API retrieves all trips from the system."
+produces:
+  - "application/json"
+tags:
+  - Trip Management
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

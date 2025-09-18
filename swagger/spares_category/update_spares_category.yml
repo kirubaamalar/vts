@@ -1,0 +1,29 @@
+summary: "Update an existing spare category"
+description: "This API updates the details of a spare category."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Spares Category Management
+parameters:
+  - in: "path"
+    name: category_id
+    description: "ID of the spare category to update"
+    required: true
+    type: integer
+  - in: "body"
+    name: category_data
+    description: "JSON object containing updated category details"
+    required: true
+    schema:
+      type: object
+      properties:
+        category_name:
+          type: string
+          example: "Updated Electronics"
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

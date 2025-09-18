@@ -1,0 +1,42 @@
+summary: "Delete Alert"
+description: "Deletes an existing alert"
+produces:
+  - "application/json"
+tags:
+  - alerts
+parameters:
+  - in: path
+    name: alert_id
+    description: "ID of the alert to delete"
+    required: true
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Alert deleted successfully"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Alert deleted successfully"
+  404:
+    description: "Alert not found"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Alert not found"
+  500:
+    description: "Internal server error"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Something went wrong"

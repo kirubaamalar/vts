@@ -1,0 +1,48 @@
+summary: "Get All Map Vehicle Types"
+description: "Retrieves a list of all map vehicle types from the system."
+produces:
+  - "application/json"
+tags:
+  - "MapVehicleType"
+parameters:
+
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of all map vehicle types"
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              company_id:
+                type: integer
+                example: 1
+              vehicle_type_id:
+                type: integer
+                example: 2
+              speed_limit:
+                type: string
+                example: "60 km/h"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"

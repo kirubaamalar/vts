@@ -1,0 +1,12 @@
+summary: "Get All Routes"
+description: "This endpoint retrieves a list of all routes in the system."
+produces:
+  - "application/json"
+tags:
+  - route management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

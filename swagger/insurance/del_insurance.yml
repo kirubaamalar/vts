@@ -1,0 +1,68 @@
+summary: "Delete an Insurance record"
+description: "Deletes an existing insurance record by its ID."
+produces:
+  - "application/json"
+tags:
+  - "Insurance"
+parameters:
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: "id"
+    description: "ID of the Insurance record to be deleted"
+    required: true
+    type: integer
+    example: 1
+responses:
+  200:
+    description: "Successfully deleted the insurance record"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Insurance deleted successfully"
+            id:
+              type: integer
+              example: 1
+  404:
+    description: "Insurance record not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Insurance not found"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while deleting the insurance record"
+            type:
+              type: string
+              example: "error"

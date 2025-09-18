@@ -1,0 +1,12 @@
+summary: "Get All Alert Read Status"
+description: "This endpoint retrieves all alert read status records."
+produces:
+  - "application/json"
+tags:
+  - Alert Read Status Management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

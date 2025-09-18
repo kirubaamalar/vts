@@ -1,0 +1,14 @@
+summary: "login"
+description: "login"
+produces:
+- "application/json"
+tags:
+  - user management
+parameters:
+- in: header
+  name: Authorization
+  description: "JWT token for authentication"
+  required: true
+  type: string
+
+

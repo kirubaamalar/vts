@@ -1,0 +1,49 @@
+summary: "Get Permission by ID"
+description: "Fetches a permission by its ID"
+produces:
+  - "application/json"
+tags:
+  - "permission"
+parameters:
+  - in: path
+    name: permission_id
+    description: "ID of the permission to retrieve"
+    required: true
+    schema:
+      type: integer
+      example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Permission retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            permission_id:
+              type: integer
+              example: 1
+            permission_name:
+              type: string
+              example: "view_reports"
+            permission_type:
+              type: string
+              example: "admin"
+  404:
+    description: "Permission not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Permission not found"
+            type:
+              type: string
+              example: "failure"

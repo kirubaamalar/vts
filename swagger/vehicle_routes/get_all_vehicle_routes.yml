@@ -1,0 +1,12 @@
+summary: "Get All Vehicle Routes"
+description: "This endpoint retrieves all vehicle routes from the system."
+produces:
+  - "application/json"
+tags:
+  - vehicle route management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

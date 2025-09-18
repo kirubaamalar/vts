@@ -1,0 +1,17 @@
+summary: "Get Vehicle Route By ID"
+description: "This endpoint retrieves a specific vehicle route by its ID."
+produces:
+  - "application/json"
+tags:
+  - vehicle route management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: id
+    description: "ID of the vehicle route to retrieve"
+    required: true
+    type: integer

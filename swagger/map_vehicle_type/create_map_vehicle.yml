@@ -1,0 +1,68 @@
+summary: "Create Map Vehicle Type"
+description: "Creates a new map vehicle type entry in the system."
+produces:
+  - "application/json"
+tags:
+  - "MapVehicleType"
+parameters:
+  - in: "body"
+    name: "map_vehicle_type_data"
+    description: "JSON object containing map vehicle type details"
+    required: true
+    schema:
+      type: object
+      properties:
+        company_id:
+          type: integer
+          example: 1
+        vehicle_type_id:
+          type: integer
+          example: 2
+        speed_limit:
+          type: string
+          example: "100 km/h"
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  201:
+    description: "Map vehicle type created successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "MapVehicleType created successfully"
+            id:
+              type: integer
+              example: 1
+  400:
+    description: "Bad request, missing or invalid data"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Invalid input data"
+            type:
+              type: string
+              example: "failure"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"

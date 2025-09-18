@@ -1,0 +1,69 @@
+summary: "Delete RC"
+description: "Deletes an existing RC (Registration Certificate) record by its ID."
+produces:
+  - "application/json"
+tags:
+  - "RC"
+parameters:
+  - in: "path"
+    name: "rc_id"
+    description: "The unique ID of the RC record to delete"
+    required: true
+    schema:
+      type: integer
+      example: 12345
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "RC deleted successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "RC_id:12345 deleted successfully"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"
+  404:
+    description: "RC record not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "RC not found"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while deleting the RC record"
+            type:
+              type: string
+              example: "error"

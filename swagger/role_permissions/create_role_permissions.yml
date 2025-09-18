@@ -1,0 +1,43 @@
+summary: "Create Role Permission"
+description: "This endpoint allows you to create a new role permission in the system."
+produces:
+  - "application/json"
+tags:
+  - role permission management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "body"
+    name: role_permission_data
+    description: JSON object containing role permission details
+    required: true
+    schema:
+      type: object
+      properties:
+        role_name:
+          type: string
+          example: "admin"
+        module_name:
+          type: string
+          example: "test"
+        submodule_name:
+          type: string
+          example: "test"
+        create_permission:
+          type: boolean
+          example: false
+        read_permission:
+          type: boolean
+          example: false
+        update_permission:
+          type: boolean
+          example: false
+        delete_permission:
+          type: boolean
+          example: false
+        approval_permission:
+          type: boolean
+          example: false

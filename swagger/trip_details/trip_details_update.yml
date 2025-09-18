@@ -1,0 +1,64 @@
+summary: "Update a trip"
+description: "This API updates the details of an existing trip."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Trip Management
+parameters:
+  - in: path
+    name: trip_id
+    description: "ID of the trip to update"
+    required: true
+    type: integer
+  - in: body
+    name: trip_data
+    description: "JSON object containing updated trip details"
+    required: true
+    schema:
+      type: object
+      properties:
+        manufacturer_depo:
+          type: string
+          example: "Depo A"
+        eso_name:
+          type: string
+          example: "John Doe"
+        eso_number:
+          type: string
+          example: "9870"
+        start_location:
+          type: string
+          example: "City A"
+        end_date:
+          type: string
+          format: date-time
+          example: "2025-03-19"
+        end_location:
+          type: string
+          example: "City B"
+        total_distance:
+          type: number
+          format: float
+          example: 150.5
+        driver_number:
+          type: string
+          example: "9988776655"
+        status:
+          type: string
+          example: "Ongoing"
+        vehicle_id:
+          type: integer
+          example: 123
+        route_id:
+          type: integer
+          example: 456
+        driver_id:
+          type: integer
+          example: 789
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

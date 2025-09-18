@@ -1,0 +1,21 @@
+summary: "login"
+description: "login"
+produces:
+- "application/json"
+tags:
+  - user management
+parameters:
+- in: "body"
+  name: user_data
+  description: JSON object containing user information
+  required: true
+  schema:
+    type: object
+    properties:
+      username:
+        type: string
+        example: admin
+      password:
+        type: string
+        example: admin
+

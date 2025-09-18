@@ -1,0 +1,46 @@
+summary: "Get Module by ID"
+description: "Retrieves details of a specific module by ID"
+produces:
+  - "application/json"
+tags:
+  - module
+parameters:
+  - in: path
+    name: module_id
+    description: "ID of the module"
+    required: true
+    type: integer
+    example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Module details"
+    schema:
+      type: object
+      properties:
+        module_id:
+          type: integer
+          example: 1
+        module_name:
+          type: string
+          example: "User Management"
+  404:
+    description: "Module not found"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Module not found"
+  500:
+    description: "Server error"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Something went wrong"

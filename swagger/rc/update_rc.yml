@@ -1,0 +1,112 @@
+summary: "Update RC"
+description: "Updates an existing RC (Registration Certificate) record by its ID."
+produces:
+  - "application/json"
+tags:
+  - "RC"
+parameters:
+  - in: "path"
+    name: "rc_id"
+    description: "The unique ID of the RC record to update"
+    required: true
+    schema:
+      type: integer
+      example: 12345
+  - in: "body"
+    name: "rc_data"
+    description: "JSON object containing the updated RC details"
+    required: true
+    schema:
+      type: object
+      properties:
+        rc_id:
+          type: integer
+          example: 12345
+        registration_date:
+          type: string
+          format: date
+          example: "2024-02-04"
+        expire_date:
+          type: string
+          format: date
+          example: "2029-02-04"
+        vehicle_id:
+          type: integer
+          example: 67890
+        modified_by:
+          type: string
+          example: "admin_user"
+        file_path:
+          type: string
+          example: "/uploads/rc_documents/12345.pdf"
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "RC updated successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "RC updated successfully"
+            rc_id:
+              type: integer
+              example: 12345
+  400:
+    description: "Bad request, missing or invalid data"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Invalid input data"
+            type:
+              type: string
+              example: "failure"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"
+  404:
+    description: "RC record not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "RC not found"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while updating the RC record"
+            type:
+              type: string
+              example: "error"

@@ -1,0 +1,46 @@
+summary: "Get Role by ID"
+description: "Fetches a role by its ID"
+produces:
+  - "application/json"
+tags:
+  - "role"
+parameters:
+  - in: "path"
+    name: role_id
+    description: "ID of the role to retrieve"
+    required: true
+    schema:
+      type: integer
+      example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Role retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            role_id:
+              type: integer
+              example: 1
+            role_name:
+              type: string
+              example: "admin"
+  404:
+    description: "Role not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Role not found"
+            type:
+              type: string
+              example: "failure"

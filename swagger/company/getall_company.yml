@@ -1,0 +1,13 @@
+summary: "Get all companies"
+description: "Fetches the details of all companies"
+produces:
+  - "application/json"
+tags:
+  - company management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+

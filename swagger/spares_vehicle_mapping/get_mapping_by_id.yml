@@ -1,0 +1,17 @@
+summary: "Get Spares Vehicle Mapping details by Mapping Id"
+description: "This endpoint allows you to fetch details of the spares vehicle mapping by passing MappingId."
+produces:
+  - "application/json"
+tags:
+  - spares vehicle mapping
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: mapping_id
+    description: "ID of the spares vehicle mapping to fetch details"
+    required: true
+    type: integer

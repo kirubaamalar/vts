@@ -1,0 +1,12 @@
+summary: "Get all spares vehicle mappings"
+description: "Fetches the details of all spares vehicle mappings"
+produces:
+  - "application/json"
+tags:
+  - spares vehicle mapping
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

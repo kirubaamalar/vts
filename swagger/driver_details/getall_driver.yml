@@ -1,0 +1,12 @@
+summary: "Get All Drivers"
+description: "This endpoint retrieves a list of all drivers in the system."
+produces:
+  - "application/json"
+tags:
+  - driver management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

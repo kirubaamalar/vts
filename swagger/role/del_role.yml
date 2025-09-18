@@ -1,0 +1,56 @@
+summary: "Delete Role"
+description: "Deletes a role by its ID"
+produces:
+  - "application/json"
+tags:
+  - "role"
+parameters:
+  - in: "path"
+    name: role_id
+    description: "ID of the role to be deleted"
+    required: true
+    schema:
+      type: integer
+      example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Role deleted successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Role deleted successfully"
+  400:
+    description: "Bad request, something went wrong"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Something went wrong"
+            type:
+              type: string
+              example: "failure"
+  404:
+    description: "Role not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Role not found"
+            type:
+              type: string
+              example: "failure"

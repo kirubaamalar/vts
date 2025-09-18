@@ -1,0 +1,18 @@
+summary: "Delete Driver"
+description: "This endpoint deletes a driver from the system based on the provided driver ID."
+produces:
+  - "application/json"
+tags:
+  - driver management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: driver_id
+    description: "ID of the driver to delete"
+    required: true
+    type: integer
+    example: 1

@@ -1,0 +1,28 @@
+summary: "Get playback data"
+description: "Get playback data"
+produces:
+  - "application/json"
+tags:
+  - Tracking Data
+parameters:
+- in: "header"
+  name: Authorization
+  description: "JWT token for authentication"
+  required: true
+  type: string
+- in: "body"
+  name: tracking_data
+  description: JSON object containing user details
+  required: true
+  schema:
+    type: object
+    properties:
+      vehicle_number:
+        type: string
+        example: "KA1234"
+      start_date:
+        type: string
+        example: "2025-02-04"
+      end_date:
+        type: string
+        example: "2025-02-04"

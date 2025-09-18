@@ -1,0 +1,25 @@
+summary: "Create Alert Read Status"
+description: "This endpoint allows you to create a new alert read status."
+produces:
+  - "application/json"
+tags:
+  - Alert Read Status Management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "body"
+    name: alert_read_status_data
+    description: "JSON object containing alert read status details"
+    required: true
+    schema:
+      type: object
+      properties:
+        alert_id:
+          type: integer
+          example: 101
+        read_status:
+          type: boolean
+          example: true

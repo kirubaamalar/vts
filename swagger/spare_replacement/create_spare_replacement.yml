@@ -1,0 +1,53 @@
+summary: "Create a new spare replacement"
+description: "This API is used to create a new spare replacement entry in the system."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Spare Replacement Management
+parameters:
+  - in: "body"
+    name: spare_replacement_data
+    description: "JSON object containing spare replacement details"
+    required: true
+    schema:
+      type: object
+      properties:
+        cost:
+          type: number
+          format: float
+          example: 1500.50
+        reason:
+          type: string
+          example: "Engine malfunction"
+        replaced_by:
+          type: string
+          example: "Technician A"
+        vehicle_id:
+          type: integer
+          example: 10
+        spares_inventory_depot_id:
+          type: integer
+          example: 5
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  201:
+    description: "Spare replacement created successfully"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Spare replacement created successfully"
+        replacement_id:
+          type: integer
+          example: 1
+  400:
+    description: "Bad Request - Invalid input"
+  404:
+    description: "Not Found - Vehicle or inventory depot not found"

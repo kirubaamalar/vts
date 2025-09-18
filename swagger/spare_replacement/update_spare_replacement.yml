@@ -1,0 +1,61 @@
+summary: "Update an existing spare replacement"
+description: "This API updates the details of an existing spare replacement by ID."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Spare Replacement Management
+parameters:
+  - in: "path"
+    name: replacement_id
+    description: "ID of the spare replacement to be updated"
+    required: true
+    type: integer
+  - in: "body"
+    name: spare_replacement_data
+    description: "JSON object containing updated spare replacement details"
+    required: true
+    schema:
+      type: object
+      properties:
+        cost:
+          type: number
+          format: float
+          example: 1500.50
+        reason:
+          type: string
+          example: "Engine malfunction"
+        replaced_by:
+          type: string
+          example: "Technician A"
+        vehicle_id:
+          type: integer
+          example: 10
+        spares_inventory_depot_id:
+          type: integer
+          example: 5
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Spare replacement updated successfully"
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Spare replacement updated successfully"
+        replacement_id:
+          type: integer
+          example: 1
+  400:
+    description: "Bad Request - Invalid input"
+  404:
+    description: "Not Found - Spare replacement does not exist"

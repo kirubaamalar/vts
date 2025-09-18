@@ -1,0 +1,98 @@
+summary: "Get FC record by ID"
+description: "Retrieves a specific FC (Fitness Certificate) record by its ID."
+produces:
+  - "application/json"
+tags:
+  - "FC"
+parameters:
+  - in: "path"
+    name: "id"
+    description: "The ID of the FC record to retrieve"
+    required: true
+    type: integer
+    example: 1
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "FC record retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              fc_id:
+                type: integer
+                example: 12345
+              registration_date:
+                type: string
+                format: date
+                example: "2024-02-04"
+              expire_date:
+                type: string
+                format: date
+                example: "2029-02-04"
+              vehicle_id:
+                type: integer
+                example: 67890
+              created_on:
+                type: string
+                format: date-time
+                example: "2024-02-04T10:00:00Z"
+              created_by:
+                type: string
+                example: "admin_user"
+              modified_on:
+                type: string
+                format: date-time
+                example: "2024-02-04T12:00:00Z"
+              modified_by:
+                type: string
+                example: "admin_user"
+              file_path:
+                type: string
+                example: "/uploads/fc_documents/12345.pdf"
+  404:
+    description: "FC not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "FC not found"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while retrieving the FC record"
+            type:
+              type: string
+              example: "error"

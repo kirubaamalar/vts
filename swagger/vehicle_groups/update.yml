@@ -1,0 +1,65 @@
+summary: "Update Vehicle Group"
+description: "Update details of an existing vehicle group"
+consumes:
+  - "application/json"
+produces:
+  - "application/json"
+tags:
+  - vehicle-groups
+parameters:
+  - in: path
+    name: group_id
+    required: true
+    description: "Vehicle Group ID"
+    type: integer
+  - in: body
+    name: group_data
+    required: true
+    description: "Updated vehicle group details"
+    schema:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "Updated Fleet Group"
+        description:
+          type: string
+          example: "Updated description"
+        company_id:
+          type: integer
+          example: 2
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Vehicle Group updated successfully"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Vehicle Group updated successfully"
+        id:
+          type: integer
+          example: 1
+  400:
+    description: "Bad request, missing or invalid fields"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Invalid company ID"
+  404:
+    description: "Vehicle Group not found"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Vehicle Group not found"
+  500:
+    description: "Internal server error"

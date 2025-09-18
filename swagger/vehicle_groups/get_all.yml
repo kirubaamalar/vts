@@ -1,0 +1,40 @@
+summary: "Get All Vehicle Groups"
+description: "Retrieves a list of all vehicle groups"
+produces:
+  - "application/json"
+tags:
+  - vehicle-groups
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of vehicle groups"
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          vehicle_group_id:
+            type: integer
+            example: 1
+          name:
+            type: string
+            example: "Logistics Group"
+          description:
+            type: string
+            example: "Group for logistics vehicles"
+          company_id:
+            type: integer
+            example: 1
+  500:
+    description: "Internal server error"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Something went wrong"

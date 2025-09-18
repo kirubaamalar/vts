@@ -1,0 +1,40 @@
+summary: "Update User Details"
+description: "This endpoint allows you to update an existing user's details."
+produces:
+  - "application/json"
+tags:
+  - user management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: userid
+    description: "ID of the user to update"
+    required: true
+    type: integer
+    example: 1
+  - in: "body"
+    name: company_data
+    description: "User object containing the updated details"
+    required: true
+    schema:
+      type: object
+      properties:
+        username:
+          type: string
+          example: "new_john_doe"
+        password:
+          type: string
+          example: "NewSecurePass@123"
+        company_id:
+          type: integer
+          example: 2
+        role_id:
+          type: integer
+          example: 3
+        contact_number:
+          type: string
+          example: "9876543210"

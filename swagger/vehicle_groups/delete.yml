@@ -1,0 +1,36 @@
+summary: "Delete Vehicle Group"
+description: "Delete a specific vehicle group"
+produces:
+  - "application/json"
+tags:
+  - vehicle-groups
+parameters:
+  - in: path
+    name: group_id
+    required: true
+    description: "Vehicle Group ID"
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Vehicle Group deleted successfully"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Vehicle Group deleted successfully"
+  404:
+    description: "Vehicle Group not found"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Vehicle Group not found"
+  500:
+    description: "Internal server error"

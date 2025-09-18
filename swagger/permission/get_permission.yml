@@ -1,0 +1,44 @@
+summary: "Get All Permissions"
+description: "Fetches all permissions from the database"
+produces:
+  - "application/json"
+tags:
+  - "permission"
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of permissions retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              permission_id:
+                type: integer
+                example: 1
+              permission_name:
+                type: string
+                example: "view_reports"
+              permission_type:
+                type: string
+                example: "admin"
+  400:
+    description: "Bad request, something went wrong"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Something went wrong"
+            type:
+              type: string
+              example: "failure"

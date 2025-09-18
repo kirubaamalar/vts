@@ -1,0 +1,31 @@
+summary: "Update Alert Read Status"
+description: "This endpoint updates an existing alert read status."
+produces:
+  - "application/json"
+tags:
+  - Alert Read Status Management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: id
+    description: "ID of the alert read status to update"
+    required: true
+    type: integer
+    example: 5
+  - in: "body"
+    name: alert_read_status_data
+    description: "JSON object containing alert read status details"
+    required: true
+    schema:
+      type: object
+      properties:
+        alert_id:
+          type: integer
+          example: 101
+        read_status:
+          type: boolean
+          example: false

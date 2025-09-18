@@ -1,0 +1,62 @@
+summary: "Bulk import locations from an Excel file"
+description: "This API allows users to upload an Excel file containing location data in bulk."
+produces:
+  - "application/json"
+consumes:
+  - "multipart/form-data"
+tags:
+  - "Location Management"
+parameters:
+  - in: "formData"
+    name: "file"
+    description: "Excel file containing location data"
+    required: true
+    type: "file"
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: "string"
+responses:
+  201:
+    description: "Locations uploaded successfully"
+    schema:
+      type: "object"
+      properties:
+        type:
+          type: "string"
+          example: "success"
+        message:
+          type: "string"
+          example: "Locations uploaded successfully"
+        rows_added:
+          type: "integer"
+          example: 10
+        rows_skipped:
+          type: "integer"
+          example: 2
+  400:
+    description: "Invalid request or error occurred"
+    schema:
+      type: "object"
+      properties:
+        type:
+          type: "string"
+          example: "failure"
+        message:
+          type: "string"
+          example: "Something went wrong"
+        error:
+          type: "string"
+          example: "Missing required column: name"
+  409:
+    description: "File format error or duplicate data"
+    schema:
+      type: "object"
+      properties:
+        type:
+          type: "string"
+          example: "failure"
+        message:
+          type: "string"
+          example: "Invalid file format"

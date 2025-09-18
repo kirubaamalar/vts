@@ -1,0 +1,95 @@
+summary: "Get All RC Records"
+description: "Retrieves a list of all RC (Registration Certificate) records."
+produces:
+  - "application/json"
+tags:
+  - "RC"
+parameters:
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of all RC records retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              rc_id:
+                type: integer
+                example: 12345
+              registration_date:
+                type: string
+                format: date
+                example: "2024-02-04"
+              expire_date:
+                type: string
+                format: date
+                example: "2029-02-04"
+              vehicle_id:
+                type: integer
+                example: 67890
+              created_on:
+                type: string
+                format: date-time
+                example: "2024-02-04T12:34:56Z"
+              created_by:
+                type: string
+                example: "admin_user"
+              modified_on:
+                type: string
+                format: date-time
+                example: "2024-02-05T14:20:00Z"
+              modified_by:
+                type: string
+                example: "editor_user"
+              file_path:
+                type: string
+                example: "/uploads/rc_documents/12345.pdf"
+  400:
+    description: "Bad request, invalid parameters"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Invalid request parameters"
+            type:
+              type: string
+              example: "failure"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while fetching RC records"
+            type:
+              type: string
+              example: "error"

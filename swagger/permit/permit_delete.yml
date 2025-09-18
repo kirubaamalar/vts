@@ -1,0 +1,17 @@
+summary: "Delete a permit"
+description: "This API deletes a permit by ID."
+produces:
+  - "application/json"
+tags:
+  - Permit Management
+parameters:
+  - in: "path"
+    name: permit_id
+    description: "ID of the permit to be deleted"
+    required: true
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

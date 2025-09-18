@@ -1,0 +1,122 @@
+openapi: 3.0.0
+info:
+  title: "FC API"
+  version: "1.0.0"
+  description: "API to update an existing FC record by its ID"
+
+paths:
+  /tasmac/tracking/fc/update_fc/{id}:
+    put:
+      summary: "Update FC Record"
+      description: "Updates an existing FC (Fitness Certificate) record based on the provided ID."
+      tags:
+        - "FC"
+      parameters:
+        - name: "id"
+          in: "path"
+          description: "The unique ID of the FC record to update."
+          required: true
+          schema:
+            type: integer
+            example: 12345
+        - name: "Authorization"
+          in: "header"
+          description: "JWT token for authentication"
+          required: true
+          schema:
+            type: string
+            example: "Bearer your_jwt_token"
+      requestBody:
+        required: true
+        description: "JSON object containing the updated FC details"
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fc_id:
+                  type: integer
+                  example: 12345
+                registration_date:
+                  type: string
+                  format: date
+                  example: "2024-02-04"
+                expire_date:
+                  type: string
+                  format: date
+                  example: "2029-02-04"
+                vehicle_id:
+                  type: integer
+                  example: 67890
+                modified_by:
+                  type: string
+                  example: "admin_user"
+                file_path:
+                  type: string
+                  example: "/uploads/fc_documents/12345.pdf"
+      responses:
+        200:
+          description: "FC updated successfully"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "FC updated successfully"
+                  id:
+                    type: integer
+                    example: 12345
+        400:
+          description: "Bad request, missing or invalid data"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid input data"
+                  type:
+                    type: string
+                    example: "failure"
+        401:
+          description: "Unauthorized - JWT token is missing or invalid"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Token is missing or invalid"
+                  type:
+                    type: string
+                    example: "failure"
+        404:
+          description: "FC record not found"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "FC not found"
+                  type:
+                    type: string
+                    example: "failure"
+        500:
+          description: "Internal server error"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "An error occurred while updating the FC record"
+                  type:
+                    type: string
+                    example: "error"

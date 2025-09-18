@@ -1,0 +1,70 @@
+summary: "Update Map Vehicle Type"
+description: "Updates a map vehicle type entry in the system by its ID."
+produces:
+  - "application/json"
+tags:
+  - "MapVehicleType"
+parameters:
+  - in: "path"
+    name: "id"
+    description: "The ID of the map vehicle type to update"
+    required: true
+    type: integer
+  - in: "body"
+    name: "map_vehicle_type_data"
+    description: "JSON object containing updated map vehicle type details"
+    required: true
+    schema:
+      type: object
+      properties:
+        company_id:
+          type: integer
+          example: 1
+        vehicle_type_id:
+          type: integer
+          example: 2
+        speed_limit:
+          type: string
+          example: "120 km/h"
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Map vehicle type updated successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "MapVehicleType updated successfully"
+            id:
+              type: integer
+              example: 1
+  404:
+    description: "MapVehicleType not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "MapVehicleType not found"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"

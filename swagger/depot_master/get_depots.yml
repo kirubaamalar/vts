@@ -1,0 +1,53 @@
+summary: "Get All Depots"
+description: "Retrieves a list of all depots"
+produces:
+  - "application/json"
+tags:
+  - depot
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of depots retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              Depot_id:
+                type: integer
+                example: 1
+              Depot_Name:
+                type: string
+                example: "Central Depot"
+              Address:
+                type: string
+                example: "123 Depot Street"
+              Eso_Name:
+                type: string
+                example: "test eso"
+              Eso_Number:
+                type: string
+                example: "1234567890"
+              company_id:
+                type: integer
+                example: 1
+  400:
+    description: "Error retrieving depots"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Something went wrong"
+            type:
+              type: string
+              example: "failure"

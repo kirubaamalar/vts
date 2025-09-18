@@ -1,0 +1,51 @@
+summary: "Delete a spare replacement"
+description: "This API deletes a spare replacement by ID."
+produces:
+  - "application/json"
+tags:
+  - Spare Replacement Management
+parameters:
+  - in: "path"
+    name: replacement_id
+    description: "ID of the spare replacement to be deleted"
+    required: true
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Spare replacement deleted successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Spare replacement deleted successfully"
+  400:
+    description: "Error deleting spare replacement"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Error deleting spare replacement"
+            error:
+              type: string
+              example: "Detailed error message"
+  404:
+    description: "Spare replacement not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Spare replacement not found"

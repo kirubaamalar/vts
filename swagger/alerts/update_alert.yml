@@ -1,0 +1,60 @@
+summary: "Update Alert"
+description: "Updates an existing alert"
+produces:
+  - "application/json"
+tags:
+  - alerts
+parameters:
+  - in: path
+    name: alert_id
+    description: "ID of the alert to update"
+    required: true
+    type: integer
+  - in: body
+    name: alert_data
+    description: "Updated alert details"
+    required: true
+    schema:
+      type: object
+      properties:
+        alert_type:
+          type: string
+          enum: ["start", "end", "idle", "drop"]
+          example: "idle"
+        message:
+          type: string
+          example: "Vehicle is now idle"
+        datetime:
+          type: string
+          format: date-time
+          example: "2024-07-30T16:00:00Z"
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Alert updated successfully"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Alert updated successfully"
+  404:
+    description: "Alert not found"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Alert not found"
+  500:
+    description: "Internal server error"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Something went wrong"

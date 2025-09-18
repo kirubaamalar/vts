@@ -1,0 +1,18 @@
+summary: "Get Role Permission by ID"
+description: "This endpoint retrieves role permission details based on the provided ID."
+produces:
+  - "application/json"
+tags:
+  - role permission management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: permission_id
+    description: "ID of the role permission to retrieve"
+    required: true
+    type: integer
+    example: 1

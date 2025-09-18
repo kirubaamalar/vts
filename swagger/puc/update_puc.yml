@@ -1,0 +1,112 @@
+summary: "Update PUC record"
+description: "Updates an existing PUC (Pollution Under Control) record by its ID."
+produces:
+  - "application/json"
+tags:
+  - "PUC"
+parameters:
+  - in: "path"
+    name: "id"
+    description: "The unique ID of the PUC record to update"
+    required: true
+    schema:
+      type: integer
+      example: 1
+  - in: "body"
+    name: "puc_data"
+    description: "JSON object containing the updated PUC details"
+    required: true
+    schema:
+      type: object
+      properties:
+        puc_id:
+          type: integer
+          example: 12345
+        registration_date:
+          type: string
+          format: date
+          example: "2024-02-04"
+        expire_date:
+          type: string
+          format: date
+          example: "2025-02-04"
+        vehicle_id:
+          type: integer
+          example: 67890
+        modified_by:
+          type: string
+          example: "admin_user"
+        file_path:
+          type: string
+          example: "/uploads/puc_documents/12345.pdf"
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "PUC updated successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "PUC updated successfully"
+            id:
+              type: integer
+              example: 1
+  400:
+    description: "Bad request, missing or invalid data"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Invalid input data"
+            type:
+              type: string
+              example: "failure"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"
+  404:
+    description: "PUC record not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "PUC not found"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while updating the PUC record"
+            type:
+              type: string
+              example: "error"

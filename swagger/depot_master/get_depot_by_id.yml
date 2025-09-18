@@ -1,0 +1,57 @@
+summary: "Get Depot by ID"
+description: "Retrieves a depot by its ID"
+produces:
+  - "application/json"
+tags:
+  - depot
+parameters:
+  - in: path
+    name: depot_id
+    description: "ID of the depot to retrieve"
+    required: true
+    type: integer
+    example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Depot retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            Depot_id:
+              type: integer
+              example: 1
+            Depot_Name:
+              type: string
+              example: "Central Depot"
+            Address:
+              type: string
+              example: "123 Depot Street"
+            Eso_Name:
+              type: string
+              example: "test eso"
+            Eso_Number:
+              type: string
+              example: "1234567890"
+            company_id:
+              type: integer
+              example: 1
+  404:
+    description: "Depot not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Depot not found"
+            type:
+              type: string
+              example: "failure"

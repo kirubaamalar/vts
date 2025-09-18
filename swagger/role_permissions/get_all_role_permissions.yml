@@ -1,0 +1,12 @@
+summary: "Get All Role Permissions"
+description: "This endpoint retrieves all role permissions available in the system."
+produces:
+  - "application/json"
+tags:
+  - role permission management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

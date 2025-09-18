@@ -1,0 +1,17 @@
+summary: "Get trip by ID"
+description: "This API retrieves a specific trip using the trip ID."
+produces:
+  - "application/json"
+tags:
+  - Trip Management
+parameters:
+  - in: path
+    name: trip_id
+    description: "ID of the trip to retrieve"
+    required: true
+    type: integer
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

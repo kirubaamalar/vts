@@ -1,0 +1,54 @@
+summary: "Delete Vehicle Type"
+description: "Deletes an existing vehicle type."
+produces:
+  - "application/json"
+tags:
+  - "VehicleType"
+parameters:
+  - in: "path"
+    name: "id"
+    description: "ID of the vehicle type to delete"
+    required: true
+    type: integer
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Vehicle type deleted successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Vehicle type deleted successfully"
+  404:
+    description: "Vehicle type not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Vehicle type not found"
+            type:
+              type: string
+              example: "failure"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"

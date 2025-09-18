@@ -1,0 +1,18 @@
+summary: "Delete Role Permission"
+description: "This endpoint deletes a role permission from the system."
+produces:
+  - "application/json"
+tags:
+  - role permission management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: permission_id
+    description: "ID of the role permission to delete"
+    required: true
+    type: integer
+    example: 1

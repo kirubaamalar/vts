@@ -1,0 +1,34 @@
+summary: "Create User"
+description: "This endpoint allows you to create a new user in the system."
+produces:
+  - "application/json"
+tags:
+  - user management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "body"
+    name: user_data
+    description: JSON object containing user details
+    required: true
+    schema:
+      type: object
+      properties:
+        username:
+          type: string
+          example: "john_doe"
+        password:
+          type: string
+          example: "SecurePass@123"
+        company_name:
+          type: string
+          example: vivid
+        role_name:
+          type: string
+          example: admin
+        contact_number:
+          type: string
+          example: "9876543210"

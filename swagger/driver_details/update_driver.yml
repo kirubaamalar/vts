@@ -1,0 +1,48 @@
+summary: "Update Driver"
+description: "This endpoint updates the details of an existing driver."
+produces:
+  - "application/json"
+tags:
+  - driver management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: driver_id
+    description: "ID of the driver to update"
+    required: true
+    type: integer
+    example: 1
+  - in: "body"
+    name: driver_data
+    description: JSON object containing updated driver details
+    required: true
+    schema:
+      type: object
+      properties:
+        driver_name:
+          type: string
+          example: "Sampath"
+        address:
+          type: string
+          example: "Erode"
+        employee_id:
+          type: string
+          example: "EMP12345"
+        dob:
+          type: string
+          format: date
+          example: "1990-05-15"
+        license_number:
+          type: string
+          example: "DL987654321"
+        license_exp_date:
+          type: string
+          format: date
+          example: "2030-12-31"
+        contact_number:
+          type: string
+          example: "9842675354"

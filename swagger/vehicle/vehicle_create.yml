@@ -1,0 +1,65 @@
+summary: "Create a new vehicle"
+description: "This API is used to create a new vehicle in the system."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Vehicle Management
+parameters:
+  - in: "body"
+    name: vehicle_data
+    description: "JSON object containing vehicle details"
+    required: true
+    schema:
+      type: object
+      properties:
+        vehicle_number:
+          type: string
+          example: "MH12AB1234"
+        engine_number:
+          type: string
+          example: "EN1234567890"
+        chassis_number:
+          type: string
+          example: "CH1234567890"
+        vehicle_status:
+          type: string
+          example: "use"
+        company_id:
+          type: integer
+          example: 101
+        device_id:
+          type: integer
+          example: 202
+        permit_name:
+          type: array
+          items:
+            type: string
+          example: ["Road Permit", "Transport License"]
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  201:
+    description: "Vehicle created successfully"
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Vehicle created successfully"
+        vehicle_id:
+          type: integer
+          example: 1
+  400:
+    description: "Bad Request - Invalid input"
+  409:
+    description: "Conflict - Vehicle with the same number already exists"
+  404:
+    description: "Not Found - Device not found"

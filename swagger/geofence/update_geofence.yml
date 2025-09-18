@@ -1,0 +1,65 @@
+summary: "Update an existing geofence"
+description: "This API updates an existing geofence based on its ID."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Geofence Management
+parameters:
+  - in: path
+    name: geofence_id
+    description: "ID of the geofence to be updated"
+    required: true
+    type: integer
+    example: 1
+  - in: body
+    name: geofence_data
+    description: "JSON object containing updated geofence details"
+    required: true
+    schema:
+      type: object
+      properties:
+        geofence_type:
+          type: string
+          example: "Polygon"
+        lat:
+          type: number
+          format: float
+          example: 37.7749
+        long:
+          type: number
+          format: float
+          example: -122.4194
+        radius:
+          type: number
+          format: float
+          example: 500.0
+        coordinates:
+          type: array
+          items:
+            type: object
+            properties:
+              lat:
+                type: number
+                format: float
+                example: 37.7749
+              long:
+                type: number
+                format: float
+                example: -122.4194
+        modified_by:
+          type: string
+          example: "Jane Doe"
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Geofence updated successfully"
+  400:
+    description: "Bad Request - Invalid input"
+  404:
+    description: "Not Found - Geofence does not exist"

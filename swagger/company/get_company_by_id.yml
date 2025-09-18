@@ -1,0 +1,17 @@
+summary: "Get Company details by Company Id"
+description: "This endpoint allows you to fetch details of the company by passing CompanyId."
+produces:
+  - "application/json"
+tags:
+  - company management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: company_id
+    description: "ID of the company to fetch details"
+    required: true
+    type: integer

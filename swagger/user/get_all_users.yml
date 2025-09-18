@@ -1,0 +1,12 @@
+summary: "Get All Users"
+description: "This endpoint allows you to fetch all users from the database."
+produces:
+  - "application/json"
+tags:
+  - user management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

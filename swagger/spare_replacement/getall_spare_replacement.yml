@@ -1,0 +1,55 @@
+summary: "Get all spare replacements"
+description: "This API retrieves a list of all spare replacements."
+produces:
+  - "application/json"
+tags:
+  - Spare Replacement Management
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of all spare replacements"
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              replacement_id:
+                type: integer
+                example: 1
+              cost:
+                type: number
+                format: float
+                example: 100.5
+              reason:
+                type: string
+                example: "Engine replacement"
+              replaced_on:
+                type: string
+                format: date
+                example: "2025-01-01"
+              replaced_by:
+                type: string
+                example: "John Doe"
+              vehicle_id:
+                type: integer
+                example: 101
+              spares_inventory_depot_id:
+                type: integer
+                example: 202
+  400:
+    description: "Bad Request - Something went wrong"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Error retrieving spare replacements"

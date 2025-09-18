@@ -1,0 +1,45 @@
+summary: "Get all devices"
+description: "This API fetches the list of all registered devices."
+produces:
+  - "application/json"
+tags:
+  - Device Management
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of devices retrieved successfully"
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "success"
+        devices:
+          type: array
+          items:
+            type: object
+            properties:
+              device_id:
+                type: integer
+                example: 1
+              imei_number:
+                type: string
+                example: "123456789012345"
+              iccid_number:
+                type: string
+                example: "89014103211118510720"
+              sim1:
+                type: string
+                example: "9876543210"
+              sim2:
+                type: string
+                example: "9123456789"
+  404:
+    description: "No devices found"
+  400:
+    description: "Something went wrong"

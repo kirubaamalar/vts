@@ -1,0 +1,60 @@
+summary: "Update Route"
+description: "Update route details"
+produces:
+  - "application/json"
+tags:
+  - route management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: route_id
+    description: The ID of the route to update
+    required: true
+    type: integer
+    example: 1
+  - in: "body"
+    name: route_data
+    description: JSON object containing the route information to update
+    required: true
+    schema:
+      type: object
+      properties:
+        route_name:
+          type: string
+          example: "Route 101"
+        distance:
+          type: string
+          example: "100km"
+        estimatedTime:
+          type: string
+          example: "1hr"
+        start_location:
+          type: array
+          items:
+            type: number
+          example: [ 80.2707, 13.0827 ]
+        end_location:
+          type: array
+          items:
+            type: number
+          example: [ 78.4867, 17.3850 ]
+        checkpoints:
+          type: array
+          items:
+            type: array
+            items:
+              type: number
+          example: [ [ 80.2500, 13.0700 ], [ 80.2600, 13.0800 ] ]
+          route_path:
+            type: array
+            items:
+              type: array
+              items:
+                type: array
+                items:
+                  type: number
+            example:  [[80.2400, 13.0600], [80.2450, 13.0650]]

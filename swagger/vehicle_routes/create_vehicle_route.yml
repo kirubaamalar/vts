@@ -1,0 +1,28 @@
+summary: "Create Vehicle Route"
+description: "This endpoint allows you to assign a vehicle to a specific route."
+produces:
+  - "application/json"
+tags:
+  - vehicle route management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "body"
+    name: vehicle_route_data
+    description: "JSON object containing vehicle route assignment details"
+    required: true
+    schema:
+      type: object
+      properties:
+        vehicle_number:
+          type: string
+          example: "TN10AB1234"
+        route_name:
+          type: string
+          example: "Route A"
+        driver_name:
+          type: string
+          example: "Sampathkumar"

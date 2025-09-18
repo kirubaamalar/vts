@@ -1,0 +1,41 @@
+summary: "Get All Roles"
+description: "Fetches all roles from the database"
+produces:
+  - "application/json"
+tags:
+  - "role"
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of roles retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              role_id:
+                type: integer
+                example: 1
+              role_name:
+                type: string
+                example: "admin"
+  400:
+    description: "Bad request, something went wrong"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Something went wrong"
+            type:
+              type: string
+              example: "failure"

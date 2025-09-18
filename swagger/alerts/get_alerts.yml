@@ -1,0 +1,44 @@
+summary: "Get All Alerts"
+description: "Retrieves all alerts"
+produces:
+  - "application/json"
+tags:
+  - alerts
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of alerts"
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          alert_id:
+            type: integer
+            example: 1
+          alert_type:
+            type: string
+            example: "start"
+          vehicle_id:
+            type: integer
+            example: 10
+          message:
+            type: string
+            example: "Vehicle has started moving"
+          datetime:
+            type: string
+            format: date-time
+            example: "2024-07-30T14:30:00Z"
+  500:
+    description: "Internal server error"
+    schema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Something went wrong"

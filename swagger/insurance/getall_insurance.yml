@@ -1,0 +1,82 @@
+summary: "Get all Insurance records"
+description: "Fetches all Insurance records stored in the database."
+produces:
+  - "application/json"
+tags:
+  - "Insurance"
+parameters:
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Successfully retrieved all insurance records"
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              insurance_id:
+                type: string
+                example: "INS-12345"
+              registration_date:
+                type: string
+                format: date
+                example: "2024-02-04"
+              expire_date:
+                type: string
+                format: date
+                example: "2025-02-04"
+              vehicle_id:
+                type: integer
+                example: 67890
+              created_on:
+                type: string
+                format: date-time
+                example: "2024-02-01T10:00:00Z"
+              created_by:
+                type: string
+                example: "admin_user"
+              modified_on:
+                type: string
+                format: date-time
+                example: "2024-02-03T12:30:00Z"
+              modified_by:
+                type: string
+                example: "admin_user"
+              file_path:
+                type: string
+                example: "/uploads/insurance_documents/12345.pdf"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while fetching insurance records"
+            type:
+              type: string
+              example: "error"

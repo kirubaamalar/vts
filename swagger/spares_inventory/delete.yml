@@ -1,0 +1,55 @@
+summary: "Delete Spare Inventory"
+description: "Deletes a specific spare inventory entry by its ID"
+produces:
+  - "application/json"
+tags:
+  - spares_inventory
+parameters:
+  - in: path
+    name: spare_id
+    description: "ID of the spare inventory to delete"
+    required: true
+    type: integer
+    example: 1
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "Spare inventory deleted successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Spare inventory deleted successfully"
+  404:
+    description: "Spare not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Spare not found"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Something went wrong"
+            type:
+              type: string
+              example: "failure"

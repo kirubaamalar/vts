@@ -1,0 +1,82 @@
+summary: "Create FC"
+description: "Creates a new FC (Fitness Certificate) entry in the system."
+produces:
+  - "application/json"
+tags:
+  - "FC"
+parameters:
+  - in: "body"
+    name: "fc_data"
+    description: "JSON object containing FC details"
+    required: true
+    schema:
+      type: object
+      properties:
+        fc_id:
+          type: integer
+          example: 12345
+        registration_date:
+          type: string
+          format: date
+          example: "2024-02-04"
+        expire_date:
+          type: string
+          format: date
+          example: "2029-02-04"
+        vehicle_id:
+          type: integer
+          example: 67890
+        created_by:
+          type: string
+          example: "admin_user"
+        modified_by:
+          type: string
+          example: "admin_user"
+        file_path:
+          type: string
+          example: "/uploads/fc_documents/12345.pdf"
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  201:
+    description: "FC created successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "FC created successfully"
+            id:
+              type: integer
+              example: 1
+  400:
+    description: "Bad request, missing or invalid data"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Invalid input data"
+            type:
+              type: string
+              example: "failure"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"

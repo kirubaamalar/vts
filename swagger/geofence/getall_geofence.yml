@@ -1,0 +1,76 @@
+summary: "Get all geofences"
+description: "This API retrieves all geofences from the system."
+produces:
+  - "application/json"
+tags:
+  - Geofence Management
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "List of geofences retrieved successfully"
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Geofences retrieved successfully"
+        geofences:
+          type: array
+          items:
+            type: object
+            properties:
+              geofence_id:
+                type: integer
+                example: 1
+              geofence_type:
+                type: string
+                example: "Circular"
+              lat:
+                type: number
+                format: float
+                example: 37.7749
+              long:
+                type: number
+                format: float
+                example: -122.4194
+              radius:
+                type: number
+                format: float
+                example: 500.0
+              coordinates:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    lat:
+                      type: number
+                      format: float
+                      example: 37.7749
+                    long:
+                      type: number
+                      format: float
+                      example: -122.4194
+              created_on:
+                type: string
+                format: date-time
+                example: "2025-02-04T10:30:00Z"
+              created_by:
+                type: string
+                example: "John Doe"
+              modified_on:
+                type: string
+                format: date-time
+                example: "2025-02-05T11:00:00Z"
+              modified_by:
+                type: string
+                example: "Jane Doe"
+  400:
+    description: "Something went wrong"

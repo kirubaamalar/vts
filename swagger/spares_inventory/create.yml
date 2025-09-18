@@ -1,0 +1,84 @@
+summary: "Create Spare Inventory"
+description: "Creates a new entry in the Spare Inventory"
+produces:
+  - "application/json"
+tags:
+  - spares_inventory
+parameters:
+  - in: body
+    name: spare_inventory
+    description: "Spare Inventory data"
+    required: true
+    schema:
+      type: object
+      properties:
+        spare_name:
+          type: string
+          example: "Spare Part 1"
+        spares_category_master_category_id:
+          type: integer
+          example: 1
+        depot_master_depot_id:
+          type: integer
+          example: 2
+        part_number:
+          type: string
+          example: "PN123"
+        make:
+          type: string
+          example: "Brand X"
+        model:
+          type: string
+          example: "Model Y"
+        quanity_available:
+          type: integer
+          example: 10
+        unit_price:
+          type: number
+          format: float
+          example: 50.0
+        reorder_level:
+          type: integer
+          example: 5
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  201:
+    description: "Spare Inventory created successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Spare inventory created successfully"
+            Spare_id:
+              type: integer
+              example: 1
+  400:
+    description: "Bad request"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Spare_name, Spares_Category_Master_Category_id, and Depot_master_Depot_id are required"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Something went wrong"
+            type:
+              type: string
+              example: "failure"

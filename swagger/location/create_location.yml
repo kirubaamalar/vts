@@ -1,0 +1,63 @@
+summary: "Create a new location"
+description: "This API is used to create a new location in the system."
+produces:
+  - "application/json"
+consumes:
+  - "application/json"
+tags:
+  - Location Management
+parameters:
+  - in: "body"
+    name: location_data
+    description: "JSON object containing location details"
+    required: true
+    schema:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: float
+          example: 37.7749
+        long:
+          type: number
+          format: float
+          example: -122.4194
+        address:
+          type: string
+          example: "1234 Market Street, San Francisco, CA"
+        custom_labels:
+          type: string
+          example: "Office, Headquarters"
+        created_by:
+          type: string
+          example: "John Doe"
+        name:
+          type: string
+          example: "name1"
+        category:
+          type: string
+          example: "category1"
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  201:
+    description: "Location created successfully"
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Location created successfully"
+        location_id:
+          type: integer
+          example: 1
+  400:
+    description: "Bad Request - Invalid input"
+  409:
+    description: "Conflict - Location with given coordinates already exists"

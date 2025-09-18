@@ -1,0 +1,87 @@
+summary: "Get PUC record by ID"
+description: "Fetches a specific PUC (Pollution Under Control) record by its ID."
+produces:
+  - "application/json"
+tags:
+  - "PUC"
+parameters:
+  - in: "path"
+    name: "id"
+    description: "The unique ID of the PUC record to retrieve"
+    required: true
+    schema:
+      type: integer
+      example: 1
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+responses:
+  200:
+    description: "PUC record retrieved successfully"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+            puc_id:
+              type: integer
+              example: 12345
+            registration_date:
+              type: string
+              format: date
+              example: "2024-02-04"
+            expire_date:
+              type: string
+              format: date
+              example: "2025-02-04"
+            vehicle_id:
+              type: integer
+              example: 67890
+            created_on:
+              type: string
+              format: date-time
+              example: "2024-02-04T12:34:56"
+            created_by:
+              type: string
+              example: "admin_user"
+            modified_on:
+              type: string
+              format: date-time
+              example: "2024-02-04T12:34:56"
+            modified_by:
+              type: string
+              example: "admin_user"
+            file_path:
+              type: string
+              example: "/uploads/puc_documents/12345.pdf"
+  404:
+    description: "PUC record not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "PUC not found"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while fetching the PUC record"
+            type:
+              type: string
+              example: "error"

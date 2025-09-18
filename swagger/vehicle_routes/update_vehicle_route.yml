@@ -1,0 +1,33 @@
+summary: "Update Vehicle Route"
+description: "This endpoint allows you to update an existing vehicle route assignment."
+produces:
+  - "application/json"
+tags:
+  - vehicle route management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: id
+    description: "ID of the vehicle route assignment to update"
+    required: true
+    type: integer
+  - in: "body"
+    name: vehicle_route_data
+    description: "JSON object containing updated vehicle route assignment details"
+    required: true
+    schema:
+      type: object
+      properties:
+        vehicle_number:
+          type: string
+          example: "TN10AB1234"
+        route_name:
+          type: string
+          example: "Route A"
+        driver_name:
+          type: string
+          example: "Sampathkumar"

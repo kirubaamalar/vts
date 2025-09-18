@@ -1,0 +1,32 @@
+summary: "Create Company"
+description: "This endpoint allows you to create a new company in the system."
+produces:
+  - "application/json"
+tags:
+  - company management
+parameters:
+  - in: "header"
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "body"
+    name: company_data
+    description: JSON object containing company details
+    required: true
+    schema:
+      type: object
+      properties:
+        company_name:
+          type: string
+          example: "Tech Innovations"
+        company_address:
+          type: string
+          example: "1234 Tech Park, Silicon Valley"
+        contact_name:
+          type: string
+          example: "John Doe"
+        contact_number:
+          type: string
+          example: "+1234567890"
+

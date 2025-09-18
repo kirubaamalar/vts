@@ -1,0 +1,12 @@
+summary: "Retrieve all spare categories"
+description: "This API fetches details of all available spare categories."
+produces:
+  - "application/json"
+tags:
+  - Spares Category Management
+parameters:
+  - in: header
+    name: Authorization
+    description: "JWT token for authentication"
+    required: true
+    type: string

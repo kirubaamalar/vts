@@ -1,0 +1,108 @@
+summary: "Update an existing Insurance record"
+description: "Updates the details of an existing insurance record by its ID."
+produces:
+  - "application/json"
+tags:
+  - "Insurance"
+parameters:
+  - in: "header"
+    name: "Authorization"
+    description: "JWT token for authentication"
+    required: true
+    type: string
+  - in: "path"
+    name: "id"
+    description: "ID of the Insurance record to be updated"
+    required: true
+    type: integer
+    example: 1
+  - in: "body"
+    name: "Insurance"
+    description: "Insurance data to be updated"
+    required: true
+    schema:
+      type: object
+      properties:
+        insurance_id:
+          type: string
+          example: "INS-12345"
+        registration_date:
+          type: string
+          format: date
+          example: "2024-02-04"
+        expire_date:
+          type: string
+          format: date
+          example: "2025-02-04"
+        vehicle_id:
+          type: integer
+          example: 67890
+        modified_by:
+          type: string
+          example: "admin_user"
+        file_path:
+          type: string
+          example: "/uploads/insurance_documents/12345.pdf"
+responses:
+  200:
+    description: "Successfully updated the insurance record"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Insurance updated successfully"
+            id:
+              type: integer
+              example: 1
+  400:
+    description: "Invalid input data"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Invalid data provided"
+            type:
+              type: string
+              example: "failure"
+  404:
+    description: "Insurance record not found"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Insurance not found"
+  401:
+    description: "Unauthorized - JWT token is missing or invalid"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "Token is missing or invalid"
+            type:
+              type: string
+              example: "failure"
+  500:
+    description: "Internal server error"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "An error occurred while updating the insurance record"
+            type:
+              type: string
+              example: "error"
